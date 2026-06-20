@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Активация аккаунта
+{% endblock title %}
+
+{% block content %}
+    <h3>Активация аккаунта</h3>
+    <form action="{% url 'confirm_user' %}" method="post">
+    {% csrf_token %}
+        <label>
+            <input type="text" name="code" placeholder="Введите код активации...">
+        </label>
+        <input type="submit" value="Отправить код">
+    </form>
+{% endblock content %}
